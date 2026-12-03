@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aspirining — My Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="mobile-backdrop is-hidden" id="mobileBackdrop" aria-hidden="true"></div>
+  <div class="app-shell" id="appShell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="#my-tasks" class="brand" id="brandHomeLink" aria-label="Aspirining Home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="9.2" cy="12" r="5.5" stroke="#2563EB" stroke-width="2.2" />
+              <circle cx="14.8" cy="12" r="5.5" stroke="#2563EB" stroke-width="2.2" />
+            </svg>
+          </span>
+          <span class="brand-name" id="brandName">Aspirining</span>
+        </a>
+        <button
+          type="button"
+          class="icon-btn sidebar-toggle"
+          id="sidebarToggle"
+          title="Collapse sidebar"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 5v14" />
+            <path d="M19 12H9" />
+            <path d="M13 8l-4 4 4 4" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <ul class="nav-list">
+          <!-- Expanded Dashboard Section -->
+          <li class="nav-group is-open">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="true">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                  <rect x="13" y="3" width="8" height="8" rx="1.5" />
+                  <rect x="3" y="13" width="8" height="8" rx="1.5" />
+                  <rect x="13" y="13" width="8" height="8" rx="1.5" />
+                </svg>
+                <span class="nav-label">Dashboard</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list">
+              <li>
+                <a href="#overview" class="subnav-item" data-nav="overview">Overview</a>
+              </li>
+              <li>
+                <a href="#my-tasks" class="subnav-item is-active" data-nav="my-tasks" aria-current="page">
+                  <span>My Tasks</span>
+                  <span class="nav-badge" id="sidebarTaskBadge">6</span>
+                </a>
+              </li>
+              <li>
+                <a href="#activity" class="subnav-item" data-nav="activity">Activity</a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Other Collapsible Sections -->
+          <li class="nav-group" data-group="projects">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                  <line x1="4" y1="22" x2="4" y2="15" />
+                </svg>
+                <span class="nav-label">Projects</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#projects" class="subnav-item" data-nav="projects">All Projects</a></li>
+              <li><a href="#projects/google" class="subnav-item" data-nav="my-tasks" data-project-filter="Google Dashboard">Google Dashboard</a></li>
+              <li><a href="#projects/netflix" class="subnav-item" data-nav="my-tasks" data-project-filter="Netflix">Netflix</a></li>
+              <li><a href="#projects/amazon" class="subnav-item" data-nav="my-tasks" data-project-filter="Amazon Dashboard">Amazon Dashboard</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="tasks">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M8 9h8" />
+                  <path d="M8 13h5" />
+                </svg>
+                <span class="nav-label">Tasks</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#tasks/all" class="subnav-item" data-nav="my-tasks" data-status-filter="all">All Tasks</a></li>
+              <li><a href="#tasks/todo" class="subnav-item" data-nav="my-tasks" data-status-filter="todo">To Do</a></li>
+              <li><a href="#tasks/in-progress" class="subnav-item" data-nav="my-tasks" data-status-filter="in-progress">In Progress</a></li>
+              <li><a href="#tasks/completed" class="subnav-item" data-nav="my-tasks" data-status-filter="completed">Completed</a></li>
+              <li><a href="#tasks/overdue" class="subnav-item" data-nav="my-tasks" data-status-filter="overdue">Overdue</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="calendar">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span class="nav-label">Calendar</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#calendar" class="subnav-item" data-nav="calendar" data-calendar-mode="month">January 2026</a></li>
+              <li><a href="#calendar/upcoming" class="subnav-item" data-nav="calendar" data-calendar-mode="upcoming">Upcoming Deadlines</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="analytics">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M8 16v-5" />
+                  <path d="M12 16V8" />
+                  <path d="M16 16v-3" />
+                </svg>
+                <span class="nav-label">Analytics</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#analytics" class="subnav-item" data-nav="analytics">Performance &amp; Velocity</a></li>
+              <li><a href="#analytics/priority" class="subnav-item" data-nav="analytics" data-analytics-focus="priority">Priority Breakdown</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="team">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span class="nav-label">Team</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#team" class="subnav-item" data-nav="team">Team Members</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="files">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span class="nav-label">Files</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#files" class="subnav-item" data-nav="files">Project Assets</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="integrations">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="18" cy="12" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M8.7 7.3 15.3 10.7" />
+                  <path d="M8.7 16.7 15.3 13.3" />
+                </svg>
+                <span class="nav-label">Integrations</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#integrations" class="subnav-item" data-nav="integrations">Connected Apps</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-group" data-group="settings">
+            <button type="button" class="nav-item nav-group-toggle" aria-expanded="false">
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                <span class="nav-label">Settings</span>
+              </span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="subnav-list is-hidden">
+              <li><a href="#settings" class="subnav-item" data-nav="settings">Workspace &amp; Profile</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div class="global-search" role="search">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Search"
+              aria-label="Global search"
+            />
+            <kbd class="shortcut-hint" aria-hidden="true">⌘ + F</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="popover-anchor">
+            <button type="button" class="icon-btn utility-btn" id="messagesBtn" aria-label="Help & Shortcuts" aria-expanded="false" title="Help & Shortcuts">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </button>
+            <div class="topbar-popover is-hidden" id="messagesPopover" role="dialog" aria-label="Quick Tips & Shortcuts">
+              <div class="popover-header">
+                <strong>Quick Tips</strong>
+                <span class="popover-badge">Guide</span>
+              </div>
+              <ul class="popover-list">
+                <li><strong>⌘ / Ctrl + F</strong> — Jump to task search</li>
+                <li><strong>Drag &amp; Drop</strong> — Move cards between columns</li>
+                <li><strong>+ on Column</strong> — Add task directly to a status</li>
+                <li><strong>Esc</strong> — Close open dialogs &amp; menus</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
+            <button type="button" class="icon-btn utility-btn has-dot" id="notificationsBtn" aria-label="Notifications" aria-expanded="false" title="Notifications">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+            </button>
+            <div class="topbar-popover is-hidden" id="notificationsPopover" role="dialog" aria-label="Notifications">
+              <div class="popover-header">
+                <strong>Notifications</strong>
+                <button type="button" class="link-btn" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <ul class="popover-list" id="notificationsList"></ul>
+            </div>
+          </div>
+
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="User menu">
+            <span class="avatar" id="headerAvatar" aria-hidden="true">EM</span>
+            <span class="profile-info">
+              <span class="profile-name" id="headerProfileName">Ermiyas Muareta</span>
+              <span class="profile-role" id="headerProfileRole">Lead Product</span>
+            </span>
+            <svg class="profile-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace Area -->
+      <main class="main-content">
+        <!-- Page Title & Primary CTA -->
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1 class="page-title" id="pageTitle">My Tasks</h1>
+            <p class="page-subtitle" id="pageSubtitle">Track progress across active sprints and deliverables</p>
+          </div>
+          <div class="popover-anchor" id="createMenuWrap">
+            <div class="split-btn split-btn-primary">
+              <button type="button" class="split-btn-main" id="createTaskBtn">
+                <span>+</span>
+                <span>Create New Task</span>
+              </button>
+              <button type="button" class="split-btn-caret" id="createMenuBtn" aria-label="More task actions" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="topbar-popover is-hidden" id="createMenuPopover" role="menu">
+              <div class="popover-menu">
+                <button type="button" data-quick-status="todo">New To Do Task</button>
+                <button type="button" data-quick-status="in-progress">New In Progress Task</button>
+                <button type="button" data-quick-action="clear-filters">Reset Active Filters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View Switcher & Filters Toolbar -->
+        <div class="toolbar" id="taskToolbar" aria-label="Task Filters and View Options">
+          <div class="view-switcher" role="group" aria-label="View Mode">
+            <button
+              type="button"
+              class="view-btn is-active"
+              id="boardViewBtn"
+              data-view="board"
+              aria-pressed="true"
+              title="Board View"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <line x1="9" y1="4" x2="9" y2="20" />
+                <line x1="15" y1="4" x2="15" y2="20" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="view-btn"
+              id="listViewBtn"
+              data-view="list"
+              aria-pressed="false"
+              title="List View"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="16" y2="12" />
+                <line x1="4" y1="17" x2="12" y2="17" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="select-wrap">
+              <select id="projectFilter" aria-label="Filter by project">
+                <option value="all">All Project</option>
+              </select>
+            </div>
+
+            <div class="select-wrap select-with-icon">
+              <svg class="select-leading-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <select id="timeFilter" aria-label="Filter by due date">
+                <option value="all">All Time</option>
+                <option value="early">01 – 14 Jan 2026</option>
+                <option value="late">15 – 31 Jan 2026</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <select id="priorityFilter" aria-label="Filter by priority">
+                <option value="all">All Priority</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="task-search">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="taskSearchInput"
+                placeholder="Search task / project"
+                aria-label="Search task or project"
+              />
+            </div>
+
+            <button type="button" class="clear-filters-btn is-hidden" id="clearFiltersBtn">
+              Clear filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Kanban Board View -->
+        <section class="kanban-board" id="kanbanBoard" aria-label="Task Board"></section>
+
+        <!-- List View (Hidden by default) -->
+        <section class="list-view is-hidden" id="listView" aria-label="Task List">
+          <div class="list-table-wrap">
+            <table class="task-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Project</th>
+                  <th>Status</th>
+                  <th>Due Date</th>
+                  <th>Priority</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="listViewBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Dynamic Sidebar Section Views -->
+        <section class="section-view is-hidden" id="sectionView" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Task Modal -->
+  <div class="modal-backdrop is-hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Create New Task</h2>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="taskForm" class="modal-form">
+        <input type="hidden" id="taskIdInput" />
+        <label class="field">
+          <span>Task Title</span>
+          <input type="text" id="taskTitleInput" required placeholder="e.g. Copywriting Review" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Project</span>
+            <input type="text" id="taskProjectInput" required placeholder="e.g. Google Dashboard" />
+          </label>
+          <label class="field">
+            <span>Due Date</span>
+            <input type="date" id="taskDateInput" required />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Status</span>
+            <select id="taskStatusInput">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="overdue">Overdue</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select id="taskPriorityInput">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveTaskBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>
